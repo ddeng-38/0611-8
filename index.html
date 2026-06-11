@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台灣農村可可產業發展與創生策略｜農企2A 專題成果</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cocoa-dark: #2C1810;
+    --cocoa-mid: #5C3317;
+    --cocoa-warm: #8B4513;
+    --cocoa-tan: #C4956A;
+    --cocoa-cream: #F5ECD7;
+    --cocoa-light: #FBF6EE;
+    --green-deep: #1A3A2A;
+    --green-mid: #2D6A4F;
+    --green-accent: #52B788;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --text-dark: #1A1208;
+    --text-mid: #4A3728;
+    --text-light: #7A6555;
+    --white: #FEFCF8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(44, 24, 16, 0.96);
+    backdrop-filter: blur(12px);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold-light);
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
+  }
+  .nav-links {
+    display: flex; gap: 0.2rem; list-style: none;
+    flex-wrap: wrap; justify-content: flex-end;
+  }
+  .nav-links a {
+    color: rgba(245,236,215,0.75);
+    text-decoration: none;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 3px;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--gold-light); background: rgba(201,168,76,0.15); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(160deg, rgba(26,58,42,0.82) 0%, rgba(44,24,16,0.90) 55%, rgba(92,51,23,0.85) 100%),
+      url('assets/hero-bg.jpg') center/cover no-repeat;
+    background-color: var(--cocoa-dark);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(82,183,136,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.07) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2rem, 5.5vw, 3.8rem);
+    font-weight: 700;
+    color: var(--cocoa-cream);
+    line-height: 1.25;
+    max-width: 820px;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold-light);
+  }
+  .hero-en {
+    font-family: 'Cormorant Garamond', serif;
+    color: rgba(196,149,106,0.7);
+    font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+    letter-spacing: 0.12em;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+  .hero-abstract {
+    max-width: 680px;
+    color: rgba(245,236,215,0.80);
+    font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+    line-height: 1.85;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(196,149,106,0.7);
+    letter-spacing: 0.1em;
+    margin-top: 0.3rem;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    color: rgba(196,149,106,0.5);
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: ''; display: block; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(196,149,106,0.5), transparent);
+    margin: 0.5rem auto 0;
+  }
+
+  /* ─── SECTIONS COMMON ─── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1080px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--green-accent);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, var(--green-accent), transparent);
+    max-width: 60px;
+  }
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    max-width: 600px;
+  }
+  .section-header { margin-bottom: 3.5rem; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--cocoa-tan), transparent);
+    opacity: 0.3;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  /* ─── INTRO ─── */
+  #intro { background: var(--cocoa-light); }
+  .intro-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+  .intro-text p {
+    color: var(--text-mid);
+    line-height: 1.9;
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+  }
+  .intro-highlights {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .highlight-card {
+    background: var(--white);
+    border: 1px solid rgba(196,149,106,0.2);
+    border-left: 3px solid var(--cocoa-tan);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+  }
+  .highlight-card h4 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.9rem;
+    color: var(--cocoa-warm);
+    margin-bottom: 0.4rem;
+  }
+  .highlight-card p {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ─── TEAM ─── */
+  #team { background: var(--white); }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+  .member-card {
+    background: var(--cocoa-light);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(196,149,106,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .member-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(44,24,16,0.12);
+  }
+  .member-photo {
+    width: 100%; height: 240px;
+    object-fit: cover; object-position: top;
+    display: block;
+    background: linear-gradient(135deg, var(--cocoa-tan), var(--cocoa-mid));
+  }
+  .member-photo-placeholder {
+    width: 100%; height: 240px;
+    background: linear-gradient(135deg, var(--cocoa-tan), var(--cocoa-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; color: rgba(255,255,255,0.5);
+  }
+  .member-info { padding: 1.8rem; }
+  .member-id {
+    font-size: 0.68rem; letter-spacing: 0.15em;
+    color: var(--green-accent); text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .member-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.35rem; font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+  }
+  .member-bio {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    line-height: 1.85;
+  }
+  .member-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 1.2rem;
+  }
+  .tag {
+    font-size: 0.68rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    background: rgba(82,183,136,0.12);
+    color: var(--green-mid);
+    border: 1px solid rgba(82,183,136,0.25);
+    letter-spacing: 0.03em;
+  }
+
+  /* ─── FINDINGS ─── */
+  #findings { background: var(--green-deep); }
+  #findings .section-label { color: var(--gold-light); }
+  #findings .section-label::after { background: linear-gradient(to right, var(--gold-light), transparent); }
+  #findings .section-title { color: var(--cocoa-cream); }
+  #findings .section-desc { color: rgba(245,236,215,0.6); }
+  .findings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .finding-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: background 0.3s, border-color 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .finding-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+  .finding-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(201,168,76,0.4); }
+  .finding-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300;
+    color: rgba(201,168,76,0.3);
+    line-height: 1;
+    margin-bottom: 0.8rem;
+  }
+  .finding-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 0.7rem;
+  }
+  .finding-desc {
+    font-size: 0.85rem;
+    color: rgba(245,236,215,0.65);
+    line-height: 1.8;
+  }
+
+  /* ─── MEDIA SECTIONS ─── */
+  .media-section { background: var(--white); }
+  .media-section:nth-child(even) { background: var(--cocoa-light); }
+
+  /* PDF Embed */
+  .pdf-container {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(196,149,106,0.2);
+    box-shadow: 0 8px 30px rgba(44,24,16,0.08);
+    margin-bottom: 1.5rem;
+  }
+  .pdf-container iframe {
+    width: 100%; height: 580px; display: block; border: none;
+  }
+  .pdf-fallback {
+    background: linear-gradient(135deg, var(--cocoa-dark), var(--cocoa-mid));
+    height: 200px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1rem; color: var(--cocoa-cream);
+    font-size: 0.9rem; text-align: center; padding: 2rem;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: all 0.25s;
+    cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--cocoa-warm);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: var(--cocoa-mid); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,69,19,0.3); }
+  .btn-outline {
+    background: transparent;
+    color: var(--cocoa-warm);
+    border: 1.5px solid var(--cocoa-warm);
+  }
+  .btn-outline:hover { background: var(--cocoa-warm); color: var(--white); }
+  .btn-green {
+    background: var(--green-mid);
+    color: var(--white);
+  }
+  .btn-green:hover { background: var(--green-deep); transform: translateY(-2px); }
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+
+  /* Audio Player */
+  .audio-wrapper {
+    background: linear-gradient(135deg, var(--cocoa-dark) 0%, var(--green-deep) 100%);
+    border-radius: 16px;
+    padding: 2.5rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .audio-title {
+    font-family: 'Noto Serif TC', serif;
+    color: var(--cocoa-cream);
+    font-size: 1.1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .audio-icon {
+    width: 44px; height: 44px;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  audio {
+    width: 100%;
+    accent-color: var(--gold);
+    border-radius: 8px;
+  }
+  audio::-webkit-media-controls-panel { background: rgba(245,236,215,0.08); }
+  .podcast-desc {
+    color: rgba(245,236,215,0.65);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  /* Video Player */
+  .video-wrapper {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 16px 50px rgba(44,24,16,0.2);
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(196,149,106,0.2);
+    background: #000;
+  }
+  video {
+    width: 100%; display: block;
+    max-height: 560px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--cocoa-dark);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+  .footer-meta {
+    font-size: 0.78rem;
+    color: rgba(196,149,106,0.5);
+    line-height: 2;
+  }
+  .footer-divider {
+    height: 1px;
+    background: rgba(196,149,106,0.15);
+    max-width: 300px;
+    margin: 1.5rem auto;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .intro-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-brand { max-width: 180px; font-size: 0.85rem; }
+    .nav-links a { font-size: 0.7rem; padding: 0.25rem 0.45rem; }
+    .hero-stats { gap: 2rem; }
+    section { padding: 4rem 1.2rem; }
+    .audio-wrapper { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">台灣農村可可產業發展與創生策略</div>
+  <ul class="nav-links">
+    <li><a href="#intro">專題介紹</a></li>
+    <li><a href="#team">研究團隊</a></li>
+    <li><a href="#findings">研究發現</a></li>
+    <li><a href="#report">研究報告</a></li>
+    <li><a href="#slides">簡報</a></li>
+    <li><a href="#podcast">Podcast</a></li>
+    <li><a href="#video">影片</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">農企業管理系 ｜ 期末專題成果 ｜ 2025</div>
+  <h1>台灣農村<em>可可產業</em><br>發展與創生策略</h1>
+  <p class="hero-en">Strategic Blueprint &amp; Analysis of Taiwan's Rural Cacao Industry</p>
+  <p class="hero-abstract">
+    本研究聚焦屏東可可產業的天然潛力、地方創生機會與永續商業模式，
+    結合專案管理實務、SWOT分析與有機品牌行銷策略，
+    探討如何將農村經濟轉型為國際級精品可可重鎮。
+  </p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">1000</span>
+      <span class="stat-label">kg/公頃 屏東產能</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">2×</span>
+      <span class="stat-label">超越全球平均</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">25.6°C</span>
+      <span class="stat-label">年均溫</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">0.8+</span>
+      <span class="stat-label">問卷信度 Alpha值</span>
+    </div>
+  </div>
+  <div class="scroll-hint">向下探索</div>
+</section>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="container">
+    <div class="intro-grid reveal">
+      <div class="intro-text">
+        <div class="section-label">研究背景與動機</div>
+        <h2 class="section-title">從農村困境<br>到世界舞台</h2>
+        <p>
+          台灣農村面臨高齡化浪潮與人口外流的雙重挑戰，農村經濟轉型已迫在眉睫。
+          然而屏東縣擁有年均溫25.6°C、濕度79.8%、年降雨量2829.5mm的絕佳氣候條件，
+          土壤有機質超過3%，與國際可可生長標準完全吻合，具備發展精品可可產業的天然優勢。
+        </p>
+        <p>
+          本研究採用質性與量化雙軌並進的研究方法，透過田野調查、深度訪談與SPSS統計分析，
+          結合SWOT分析框架與商業模式九大構面，系統性地探討屏東可可產業的發展潛力，
+          並提出兼顧生產、生活、生態「三生一體」的永續策略。
+        </p>
+        <p>
+          研究發現，屏東可可單位產能為全球平均的兩倍，業者普遍採「自種、自製、自銷」
+          一條龍模式，屏東巧克力更在全球大賽中屢獲佳績。透過有機品牌定位與體驗農業的
+          策略性整合，屏東有望成為國際級精品可可重鎮。
+        </p>
+      </div>
+      <div class="intro-highlights">
+        <div class="highlight-card">
+          <h4>🌿 環境優勢</h4>
+          <p>屏東獨特的熱帶氣候、高降雨量與肥沃土壤，完全符合國際精品可可生長條件，奠定產業發展的天然基石。</p>
+        </div>
+        <div class="highlight-card">
+          <h4>📊 研究方法</h4>
+          <p>採質性（田野調查、深度訪談、觀察法）與量化（SPSS信度與迴歸分析）雙軌研究，結合SWOT與商業模式九大構面建立策略模型。</p>
+        </div>
+        <div class="highlight-card">
+          <h4>🏆 產業成就</h4>
+          <p>屏東可可平均產量達1000kg/公頃，遠超全球450-470kg/公頃的平均水準，且屏東巧克力在國際大賽屢獲殊榮。</p>
+        </div>
+        <div class="highlight-card">
+          <h4>♻️ 永續願景</h4>
+          <p>以「生產・生活・生態」三生一體為核心架構，透過有機認證、體驗農業與地方創生，打造可可產業永續經濟模式。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">研究團隊</div>
+      <h2 class="section-title">農企2A ｜ 專題研究成員</h2>
+      <p class="section-desc">來自屏東科技大學農企業管理系的跨域人才，結合農業實務、企業管理與永續發展專業。</p>
+    </div>
+    <div class="team-grid">
+
+      <!-- Member 1: 鄧丞育 -->
+      <div class="member-card reveal">
+        <img src="assets/member-B11350027.jpg" alt="鄧丞育" class="member-photo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="member-photo-placeholder" style="display:none;">🌱</div>
+        <div class="member-info">
+          <div class="member-id">B11350027 ｜ 主要研究者</div>
+          <div class="member-name">鄧丞育</div>
+          <div class="member-bio">
+            目前就讀屏東科技大學農企業管理系，預計於2028年畢業。致力於將現代化管理、數據分析與資訊自動化技術導入傳統農業，期望成為推動農業科技與永續發展的跨領域人才。
+            <br><br>
+            在專業硬實力上，具備丙級造園施工技術士與丙級園藝技術士資格，對第一線農業與景觀實務有扎實理解。同時積極考取ISO-14064-1溫室氣體盤查管理師、ISO-14067產品碳足跡盤查管理師及ESG永續報告書管理師等認證。
+            <br><br>
+            除農業與企管背景外，具備跨領域軟體開發能力，擅長C#與Python，能與AutoCAD、Civil 3D等軟體結合進行自動化開發。曾依台灣水保局7級坡分級標準獨立開發坡度分析工具。
+            <br><br>
+            深信「最成功的活動與最失敗的活動，根本上都取決於團隊」，高度重視團隊溝通與動能。未來期望將農業實務、ESG永續經營與程式自動化完美結合，在農產科技新創領域創造實質價值。
+          </div>
+          <div class="member-tags">
+            <span class="tag">ESG管理師</span>
+            <span class="tag">ISO-14064-1</span>
+            <span class="tag">C# / Python</span>
+            <span class="tag">造園施工技術士</span>
+            <span class="tag">園藝技術士</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Member 2: 紀貞妤 -->
+      <div class="member-card reveal">
+        <img src="assets/member-B1350001.jpg" alt="紀貞妤" class="member-photo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="member-photo-placeholder" style="display:none;">🌿</div>
+        <div class="member-info">
+          <div class="member-id">B1350001 ｜ 研究成員</div>
+          <div class="member-name">紀貞妤</div>
+          <div class="member-bio">
+            目前就讀屏東科技大學農企業管理系。對農業產業的興趣從生活貼近性出發，深入學習後發現現代農業已結合企業管理、行銷與永續發展等多元領域，是一個需要整體規劃的完整產業。
+            <br><br>
+            在永續與環境議題上有特別濃厚的興趣，積極準備並取得ISO 14064-1溫室氣體盤查管理師、ISO 14067產品碳足跡盤查管理師、ISO 50001永續能源管理師、ESG永續報告書管理師等多張專業認證。準備過程讓她深刻理解企業在面對環境與永續議題時，需用數據與制度做管理，而非僅是概念口號。
+            <br><br>
+            個性踏實負責，習慣一步一步把事情完成。在團隊合作中，確保自己負責的部分完整落實，並積極配合團隊調整。未來期望將農企業管理與永續領域所學結合，應用於農業、企業管理或永續相關實務工作，持續累積經驗找到適合的方向。
+          </div>
+          <div class="member-tags">
+            <span class="tag">ISO 14064-1</span>
+            <span class="tag">ISO 14067</span>
+            <span class="tag">ISO 50001</span>
+            <span class="tag">ESG報告書管理師</span>
+            <span class="tag">永續發展</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Member 3: 陳冠妤 -->
+      <div class="member-card reveal">
+        <img src="assets/member-chenguanyu.jpg" alt="陳冠妤" class="member-photo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="member-photo-placeholder" style="display:none;">🍃</div>
+        <div class="member-info">
+          <div class="member-id">農企2A ｜ 研究成員</div>
+          <div class="member-name">陳冠妤</div>
+          <div class="member-bio">
+            目前就讀屏東科技大學農企業管理系大二。在學習與生活上，比起死板的理論或複雜的公式，更喜歡透過實際的體驗與觀察來吸收新知，相信最棒的學習方式是從實務中發現問題、解決問題，這也培養出細心直覺的觀察力。
+            <br><br>
+            在團隊合作中，通常扮演「溫和的傾聽者與支持者」角色。雖然不是喜歡在台上長篇大論的類型，但擅長留意夥伴們的需求，在討論時提供讓人感到安心、沒有壓力的溝通氛圍。樂意細心地凝聚團隊共識，並在背後默默把被分配到的任務做到最好。
+            <br><br>
+            以務實、細膩的態度投入這次關於屏東可可產業的研究，透過文獻整理、資料彙整與訪談紀錄，為團隊的研究成果奠定紮實的資料基礎，充分展現農企業管理系學生對產業議題的深度理解與關懷。
+          </div>
+          <div class="member-tags">
+            <span class="tag">質性研究</span>
+            <span class="tag">田野調查</span>
+            <span class="tag">農業管理</span>
+            <span class="tag">永續發展</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FINDINGS -->
+<section id="findings">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Research Findings</div>
+      <h2 class="section-title" style="color:var(--cocoa-cream)">五大關鍵研究發現</h2>
+      <p class="section-desc" style="color:rgba(245,236,215,0.65)">透過實證研究與資料分析，本研究揭示屏東可可產業發展的核心洞見。</p>
+    </div>
+    <div class="findings-grid">
+      <div class="finding-card reveal">
+        <div class="finding-num">01</div>
+        <div class="finding-title">環境天然優勢吻合國際標準</div>
+        <div class="finding-desc">屏東年均溫25.6°C、濕度79.8%、年降雨量2829.5mm及土壤有機質>3%，氣候數據完全符合國際可可生長標準值，具備發展精品可可的絕佳先天條件。</div>
+      </div>
+      <div class="finding-card reveal">
+        <div class="finding-num">02</div>
+        <div class="finding-title">產能卓越，遠超全球平均兩倍</div>
+        <div class="finding-desc">屏東可可平均產量達1000kg/公頃，全球平均僅450-470kg/公頃，產能優勢顯著。業者普遍採「自種、自製、自銷」一條龍模式，並具廠產果期長及高經濟價值的雙重優勢。</div>
+      </div>
+      <div class="finding-card reveal">
+        <div class="finding-num">03</div>
+        <div class="finding-title">有機精品定位創造市場壁壘</div>
+        <div class="finding-desc">研究建議以「有機精品」為品牌定位，結合健康、生態、永續三大核心價值。有機驗證與食品安全成為行銷核心優勢，優質品牌形象能有效創造產品溢價與市場壁壘。</div>
+      </div>
+      <div class="finding-card reveal">
+        <div class="finding-num">04</div>
+        <div class="finding-title">專案管理能力是創生關鍵</div>
+        <div class="finding-desc">數據證實專案整合與資金、人才具顯著正相關（問卷Alpha值>0.8）。地方創生高度仰賴專案管理能力的導入，範疇與時間管理能顯著提升創生團隊營運績效。</div>
+      </div>
+      <div class="finding-card reveal">
+        <div class="finding-num">05</div>
+        <div class="finding-title">三生一體永續架構整合創生</div>
+        <div class="finding-desc">以「生產・生活・生態」三生一體為核心永續架構：生產面推動有機農法、生活面導入專案管理帶動就業與創生、生態面強調環保永續，契合全球綠色消費趨勢。跨域整合是屏東可可邁向國際的核心關鍵。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section id="report" class="media-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">完整研究報告</div>
+      <h2 class="section-title">研究報告全文</h2>
+      <p class="section-desc">完整的學術研究報告，包含文獻回顧、研究方法、資料分析與策略建議。</p>
+    </div>
+    <div class="reveal">
+      <div class="pdf-container">
+        <iframe src="assets/report.pdf" title="研究報告PDF">
+          <div class="pdf-fallback">
+            <span style="font-size:2rem">📄</span>
+            <span>您的瀏覽器不支援PDF預覽，請使用下方按鈕下載。</span>
+          </div>
+        </iframe>
+      </div>
+      <div class="btn-group">
+        <a href="assets/report.pdf" download class="btn btn-primary">
+          ⬇ 下載研究報告 PDF
+        </a>
+        <a href="assets/report.pdf" target="_blank" class="btn btn-outline">
+          ↗ 在新分頁開啟
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SLIDES -->
+<section id="slides" class="media-section" style="background:var(--cocoa-light)">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">簡報成果</div>
+      <h2 class="section-title">研究簡報 ｜ Strategic Blueprint</h2>
+      <p class="section-desc">10頁精煉簡報，涵蓋研究背景、分析方法、關鍵發現與策略建議。</p>
+    </div>
+    <div class="reveal">
+      <div class="pdf-container">
+        <iframe src="assets/slides.pdf" title="研究簡報PDF">
+          <div class="pdf-fallback">
+            <span style="font-size:2rem">📊</span>
+            <span>您的瀏覽器不支援PDF預覽，請使用下方按鈕下載。</span>
+          </div>
+        </iframe>
+      </div>
+      <div class="btn-group">
+        <a href="assets/slides.pdf" download class="btn btn-primary">
+          ⬇ 下載研究簡報 PDF
+        </a>
+        <a href="assets/slides.pdf" target="_blank" class="btn btn-outline">
+          ↗ 在新分頁開啟
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PODCAST -->
+<section id="podcast" class="media-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Podcast 音頻節目</div>
+      <h2 class="section-title">研究 Podcast</h2>
+      <p class="section-desc">以輕鬆對話的方式深入探討台灣可可產業的發展潛力與創生策略。</p>
+    </div>
+    <div class="reveal">
+      <div class="audio-wrapper">
+        <div class="audio-title">
+          <div class="audio-icon">🎙</div>
+          台灣農村可可產業發展與創生策略｜Podcast
+        </div>
+        <div class="podcast-desc">
+          本集Podcast深入探討屏東可可產業的天然優勢、地方創生實務與有機品牌策略，
+          結合研究數據與田野訪談，帶您了解台灣農村如何轉型為國際精品可可重鎮。
+        </div>
+        <audio controls preload="metadata">
+          <source src="assets/podcast.m4a" type="audio/mp4">
+          <source src="assets/podcast.mp3" type="audio/mpeg">
+          您的瀏覽器不支援音頻播放，請下載音檔收聽。
+        </audio>
+      </div>
+      <div class="btn-group">
+        <a href="assets/podcast.m4a" download class="btn btn-green">
+          ⬇ 下載音檔 M4A
+        </a>
+        <a href="assets/transcript.pdf" download class="btn btn-outline">
+          📄 下載逐字稿 PDF
+        </a>
+        <a href="assets/transcript.docx" download class="btn btn-outline">
+          📝 下載逐字稿 Word
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VIDEO -->
+<section id="video" class="media-section" style="background:var(--cocoa-light)">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Video Overview</div>
+      <h2 class="section-title">教學影片概覽</h2>
+      <p class="section-desc">透過影片形式完整呈現研究成果，包含關鍵數據視覺化與策略說明。</p>
+    </div>
+    <div class="reveal">
+      <div class="video-wrapper">
+        <video controls preload="metadata" poster="assets/video-poster.jpg">
+          <source src="assets/video.mp4" type="video/mp4">
+          您的瀏覽器不支援影片播放，請下載後觀看。
+        </video>
+      </div>
+      <div class="btn-group">
+        <a href="assets/video.mp4" download class="btn btn-primary">
+          ⬇ 下載影片 MP4
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">台灣農村可可產業發展與創生策略</div>
+  <div class="footer-divider"></div>
+  <div class="footer-meta">
+    屏東科技大學 農企業管理系 農企2A<br>
+    鄧丞育 B11350027 ｜ 紀貞妤 B1350001 ｜ 陳冠妤<br>
+    Strategic Blueprint &amp; Analysis · 2025<br><br>
+    本網站為期末專題成果展示，所有資料版權歸屬作者所有。
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--gold-light)' : '';
+    });
+  });
+</script>
+</body>
+</html>
